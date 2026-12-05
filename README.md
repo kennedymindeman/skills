@@ -69,6 +69,11 @@ npx skills add mattpocock/skills -g -a github-copilot -s research -y
   effort too big for one session as a map of decision tickets (user-invoked).
 - **writing-for-agents** — copy of Matt Pocock's guide to writing skills,
   AGENTS.md, and other documents agents read; this repo's AGENTS.md loads it.
+- **diagnosing-bugs**, **tdd**, **prototype**, **research**, **codebase-design**,
+  **improve-codebase-architecture** — copies of Matt Pocock's engineering skills
+  (mattpocock/skills 1.3.1), kept here so the plugin can stay off: a bug
+  diagnosis loop, red-green TDD, throwaway prototypes, sourced research notes,
+  deep-module design vocabulary, and a user-invoked architecture report.
 
 ## Retired
 
