@@ -14,7 +14,7 @@ npx skills add kennedymindeman/skills -g -a github-copilot -s subagent-rules res
 npx skills add kennedymindeman/skills -g -a codex -s review-evidence -y
 ```
 
-Ten skills are copied from Matt Pocock's skills (listed in `THIRD_PARTY_NOTICES.md`); see each one's `LICENSE`. The Copilot `researcher` agent in dotfiles-shared preloads `research`:
+Eleven skills are copied from Matt Pocock's skills (listed in `THIRD_PARTY_NOTICES.md`); see each one's `LICENSE`. The Copilot `researcher` agent in dotfiles-shared preloads `research`:
 
 ```sh
 npx skills add kennedymindeman/skills -g -a github-copilot -s research -y
@@ -73,10 +73,11 @@ npx skills add kennedymindeman/skills -g -a github-copilot -s research -y
   SwiftUI, iOS HIG, and frontend design skills, copied only to shorten their
   descriptions, which sit in every session's context.
 - **diagnosing-bugs**, **tdd**, **prototype**, **research**, **codebase-design**,
-  **improve-codebase-architecture** — copies of Matt Pocock's engineering skills
-  (mattpocock/skills 1.3.1), kept here so the plugin can stay off: a bug
-  diagnosis loop, red-green TDD, throwaway prototypes, sourced research notes,
-  deep-module design vocabulary, and a user-invoked architecture report.
+  **improve-codebase-architecture**, **retro** — copies of Matt Pocock's
+  engineering skills (mattpocock/skills 1.3.1), kept here so the plugin can stay
+  off: a bug diagnosis loop, red-green TDD, throwaway prototypes, sourced
+  research notes, deep-module design vocabulary, a user-invoked architecture
+  report, and a user-invoked session retrospective.
 
 ## Retired
 
