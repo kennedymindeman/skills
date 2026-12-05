@@ -1,6 +1,6 @@
 ---
 name: ios-hig-design
-description: "Applies Apple's Human Interface Guidelines to iOS screens. Use when designing iPhone or iPad UI (tab bars, navigation stacks, sheets, Dynamic Island, SF Symbols, haptics, dark mode, iOS accessibility), or when asked to make an app feel native."
+description: "Applies Apple's Human Interface Guidelines to iOS apps. Use when designing, building, or reviewing iPhone or iPad UI for HIG compliance (SwiftUI or UIKit tab bars, navigation stacks, sheets, Dynamic Island, SF Symbols, haptics, dark mode, accessibility), adapting layouts across screen sizes and safe areas, or making an app feel native."
 license: MIT
 metadata:
   author: wondelai

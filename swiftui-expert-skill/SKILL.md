@@ -1,6 +1,6 @@
 ---
 name: swiftui-expert-skill
-description: "Writes and reviews SwiftUI against current APIs. Use when writing, reviewing, refactoring, or migrating SwiftUI for iOS or macOS (state and @Observable, layout, lists, animation, Liquid Glass, large or foldable displays), or analyzing an Instruments .trace."
+description: "Writes and reviews SwiftUI against current APIs. Use when writing, reviewing, refactoring, or migrating SwiftUI for iOS or macOS (state and @Observable, layout, lists, animation, Liquid Glass, large or foldable displays), fixing SwiftUI compiler errors or performance, or recording or analyzing an Instruments .trace."
 ---
 
 # SwiftUI Expert Skill

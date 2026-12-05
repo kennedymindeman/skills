@@ -1,6 +1,6 @@
 ---
 name: impeccable
-description: "Designs, critiques, and polishes frontend interfaces. Use when building or improving web or native app UI (layout, typography, color, motion, UX copy, accessibility, responsive behavior, design systems), or making a design bolder or quieter. Not for backend-only work."
+description: "Designs, critiques, and polishes frontend interfaces. Use when shaping UX before code, or building, auditing, hardening (edge cases, error states), simplifying, or polishing web or native app UI (layout, typography, color, motion, UX copy, accessibility); documenting a design system (DESIGN.md, tokens); adding ambitious visual effects; or making a design bolder or quieter."
 metadata:
   version: 4.6.0
 ---
