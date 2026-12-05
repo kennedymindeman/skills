@@ -2,6 +2,8 @@
 
 `grilling`, `domain-modeling`, `wayfinder`, and `writing-for-agents` are copied from Matt Pocock's skills (https://github.com/mattpocock/skills, version 1.3.1) under the MIT license; each directory's `LICENSE` holds the notice.
 
+`swiftui-expert-skill` (https://github.com/AvdLee/SwiftUI-Agent-Skill, MIT), `ios-hig-design` (https://github.com/wondelai/skills, MIT), and `impeccable` (https://github.com/pbakaus/impeccable, version 4.6.0, Apache-2.0) are copied with one change each: a shorter `description` in `SKILL.md`. Each directory's `LICENSE` holds the upstream license; `impeccable/NOTICE.md` is upstream's notice file.
+
 These skills are adapted from the pstack plugin by Lauren Tan, under the MIT license:
 
 - `benchmark-checklist`

@@ -69,6 +69,9 @@ npx skills add mattpocock/skills -g -a github-copilot -s research -y
   effort too big for one session as a map of decision tickets (user-invoked).
 - **writing-for-agents** — copy of Matt Pocock's guide to writing skills,
   AGENTS.md, and other documents agents read; this repo's AGENTS.md loads it.
+- **swiftui-expert-skill**, **ios-hig-design**, **impeccable** — third-party
+  SwiftUI, iOS HIG, and frontend design skills, copied only to shorten their
+  descriptions, which sit in every session's context.
 
 ## Retired
 
