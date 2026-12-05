@@ -69,6 +69,9 @@ npx skills add kennedymindeman/skills -g -a github-copilot -s research -y
   effort too big for one session as a map of decision tickets (user-invoked).
 - **writing-for-agents** — copy of Matt Pocock's guide to writing skills,
   AGENTS.md, and other documents agents read; this repo's AGENTS.md loads it.
+- **swiftui-expert-skill**, **ios-hig-design**, **impeccable** — third-party
+  SwiftUI, iOS HIG, and frontend design skills, copied only to shorten their
+  descriptions, which sit in every session's context.
 - **diagnosing-bugs**, **tdd**, **prototype**, **research**, **codebase-design**,
   **improve-codebase-architecture** — copies of Matt Pocock's engineering skills
   (mattpocock/skills 1.3.1), kept here so the plugin can stay off: a bug
