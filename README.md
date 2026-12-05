@@ -1,6 +1,6 @@
 # skills
 
-Agent skills for Claude Code and GitHub Copilot: owned behavior and modified forks of third-party skills. Install third-party skills from their upstream repository instead of vendoring them here; fork one into this repo only when it needs local modifications.
+Agent skills for Claude Code and GitHub Copilot: owned behavior and modified forks of third-party skills. Install third-party skills from their upstream repository instead of vendoring them here; fork one into this repo only when it needs local modifications, or when its plugin is off because the plugin duplicates skills here.
 
 Some skills assume a personal setup (`~/inbox`, `~/wiki`, a laptop/mini ssh pair). The background-agent policies below work anywhere.
 
@@ -14,10 +14,10 @@ npx skills add kennedymindeman/skills -g -a github-copilot -s subagent-rules res
 npx skills add kennedymindeman/skills -g -a codex -s review-evidence -y
 ```
 
-`grilling`, `domain-modeling`, `wayfinder`, and `writing-for-agents` are copied from Matt Pocock's skills; see each one's `LICENSE`. The Copilot `researcher` agent in dotfiles-shared still preloads `research`, so install it from upstream:
+Ten skills are copied from Matt Pocock's skills (listed in `THIRD_PARTY_NOTICES.md`); see each one's `LICENSE`. The Copilot `researcher` agent in dotfiles-shared preloads `research`:
 
 ```sh
-npx skills add mattpocock/skills -g -a github-copilot -s research -y
+npx skills add kennedymindeman/skills -g -a github-copilot -s research -y
 ```
 
 ## Skills
@@ -72,6 +72,11 @@ npx skills add mattpocock/skills -g -a github-copilot -s research -y
 - **swiftui-expert-skill**, **ios-hig-design**, **impeccable** — third-party
   SwiftUI, iOS HIG, and frontend design skills, copied only to shorten their
   descriptions, which sit in every session's context.
+- **diagnosing-bugs**, **tdd**, **prototype**, **research**, **codebase-design**,
+  **improve-codebase-architecture** — copies of Matt Pocock's engineering skills
+  (mattpocock/skills 1.3.1), kept here so the plugin can stay off: a bug
+  diagnosis loop, red-green TDD, throwaway prototypes, sourced research notes,
+  deep-module design vocabulary, and a user-invoked architecture report.
 
 ## Retired
 
