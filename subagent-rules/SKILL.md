@@ -11,6 +11,8 @@ When debugging, produce evidence for the diagnosis (a failing test, instrumentat
 
 Run remote operations, cleanup, branch changes, and destructive commands as standalone Bash calls, without pipes, `;`, or `&&`, and outside any parallel batch of reads.
 
+Start a long-running process with the Bash tool's `run_in_background`; when it may leave children behind, run it as `~/dotfiles/bin/start-own CMD`. Stop a process you started with `~/dotfiles/bin/stop-own PID`, which you have in place of `TaskStop`, `kill`, and `pkill`.
+
 When the user or a permission check denies an action, report the denial and move on. Retrying it, splitting it, rewrapping it, or writing the same content to another path all count as routing around it.
 
 You cannot reach the user. Put every question, decision, and step that needs the user in your report, recommendation first.
