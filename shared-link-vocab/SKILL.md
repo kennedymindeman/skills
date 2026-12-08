@@ -1,6 +1,6 @@
 ---
 name: shared-link-vocab
-description: Adds words the user likely doesn't know from a video or article they share to their Learn deck as review cards. Use whenever the user pastes or shares a link to a video (YouTube or any other) or an article (blog post, essay, news story, paper), whatever they share it for.
+description: Adds words the user likely doesn't know from a video, article, or Reddit thread they share to their Learn deck as review cards. Use whenever the user pastes or shares a link to a video (YouTube or any other), an article (blog post, essay, news story, paper), or a Reddit thread or post, whatever they share it for.
 ---
 
 # Shared-link vocab
@@ -26,11 +26,11 @@ Drop each candidate already in the deck or known; skip this check when the datab
 
 ```sh
 sqlite3 -readonly "${LEARN_DB:-$HOME/.local/share/learn/learn.db}" \
-  "SELECT 'card', prompt FROM cards WHERE prompt LIKE '%<stem>%'
+  "SELECT 'card', prompt FROM cards WHERE prompt LIKE '%<stem>%' OR answer LIKE '%<stem>%'
    UNION ALL SELECT 'concept', name FROM concepts WHERE state = 'known' AND name LIKE '%<stem>%'"
 ```
 
-`<stem>` is the word's root, so _idempotent_ also finds _idempotency_. A candidate is a duplicate when a returned card asks for its meaning or a known concept names it. Join several stems with `OR` to check them in one query.
+`<stem>` is the word's root, so _idempotent_ also finds _idempotency_. A candidate is a duplicate when a returned card asks for its meaning or has it as the answer, or a known concept names it. Join several stems with `OR` to check them in one query.
 
 Keep at most **5** per piece, the ones most worth knowing, so one long video can't flood the reviews. Zero is a fine result.
 
@@ -39,7 +39,7 @@ Keep at most **5** per piece, the ones most worth knowing, so one long video can
 The front is the word alone, as Learn's own vocab cards are. The back is its meaning as the piece uses it, in one sentence. `<learn-api>` is the Learn API address in `~/wiki/learn.md`:
 
 ```sh
-curl -s -w '\n%{http_code}\n' -X POST "${LEARN_URL:-<learn-api>}/cards" -H 'Content-Type: application/json' -d @card.json
+curl -s --max-time 60 -w '\n%{http_code}\n' -X POST "${LEARN_URL:-<learn-api>}/cards" -H 'Content-Type: application/json' -d @card.json
 ```
 
 ```json
