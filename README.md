@@ -56,6 +56,7 @@ npx skills add kennedymindeman/skills -g -a github-copilot -s research -y
 - **review-evidence** — what evidence a review needs per kind of change: flows, same-viewport screenshots, test output, hook replays, simulator control states, list-motion videos.
 - **app-release** — one semver version per app, derived store build numbers, and who gets which TestFlight or Firebase build when.
 - **learn-loop** — check the learn database before teaching, then offer gap, SRS card, or wiki saves.
+- **shared-link-vocab** — add up to five words the user likely doesn't know from any shared video or article to the learn deck, skipping ones already there.
 - **hotels** — link each hotel to its own booking page and a Google Maps search.
 - **memes** — send a meme from `~/wiki/memes.md` when a moment fits, and save pasted ones there.
 - **weight-space-programming** — write or edit neural network weights directly from known rules, with no gradient training.
