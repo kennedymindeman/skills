@@ -42,3 +42,5 @@ Each card is atomic: one question asking for one thing, with one answer the user
 ## Word lookups
 
 When the user asks what a word means while reading, draft a vocab card: only the word on the front, the definition plus the source sentence on the back. Ask before saving it.
+
+Words picked from a video or article link the user shares belong to `shared-link-vocab`, which adds them without asking; this section covers only words the user asks about.
