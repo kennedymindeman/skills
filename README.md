@@ -66,7 +66,7 @@ npx skills add kennedymindeman/skills -g -a github-copilot -s research -y
 - **decision-log** — user-invoked (`/decision-log`, or named in a brief) trail of one TSV row per decision (what, why, evidence, result) for unattended or multi-phase runs, audited against the transcript before handback.
 - **grilling**, **domain-modeling**, **wayfinder** — copies of Matt Pocock's
   planning skills (mattpocock/skills 1.3.1): interview the user one round of
-  questions at a time, sharpen a project's glossary and ADRs, and chart an
+  questions at a time (loading domain-modeling in a repo), sharpen a project's glossary and ADRs, and chart an
   effort too big for one session as a map of decision tickets (user-invoked).
 - **writing-for-agents** — copy of Matt Pocock's guide to writing skills,
   AGENTS.md, and other documents agents read; this repo's AGENTS.md loads it.
