@@ -22,15 +22,7 @@ Note the piece's title. When the piece can't be read, skip this skill without co
 
 A **candidate** is a word or term the user likely doesn't know: technical jargon outside everyday software engineering and uncommon general words alike (_anneal_, _ultra vires_, _sinecure_). The user is an experienced software engineer and a fluent English reader, so common programming terms and everyday words are never candidates.
 
-Drop each candidate already in the deck or known; skip this check when the database file is missing.
-
-```sh
-sqlite3 -readonly "${LEARN_DB:-$HOME/.local/share/learn/learn.db}" \
-  "SELECT 'card', prompt FROM cards WHERE prompt LIKE '%<stem>%' OR answer LIKE '%<stem>%'
-   UNION ALL SELECT 'concept', name FROM concepts WHERE state = 'known' AND name LIKE '%<stem>%'"
-```
-
-`<stem>` is the word's root, so _idempotent_ also finds _idempotency_. A candidate is a duplicate when a returned card asks for its meaning or has it as the answer, or a known concept names it. Join several stems with `OR` to check them in one query.
+Drop each candidate already in the deck or known, using the `learn` MCP tools; skip this check when that server isn't connected. Call `search_cards` with each word's root (`<stem>`, so _idempotent_ also finds _idempotency_) and `list_concepts` with state `known` once. A candidate is a duplicate when a returned card asks for its meaning or has it as the answer, or a known concept names it.
 
 Keep at most **5** per piece, the ones most worth knowing, so one long video can't flood the reviews. Zero is a fine result.
 

@@ -9,13 +9,7 @@ Status updates and code reviews are not substantive explanations; skip this skil
 
 ## Before explaining
 
-Only where `~/.local/share/learn/learn.db` exists, run:
-
-```sh
-sqlite3 -readonly ~/.local/share/learn/learn.db "SELECT name, state FROM concepts"
-```
-
-Elsewhere skip this step silently.
+Where the `learn` MCP server is connected, call its `list_concepts` tool. Elsewhere skip this step silently.
 
 - Concepts marked known can be skipped, but name every skip ("since you know X, ...").
 - Treat learnable and unprobed concepts as not known.
@@ -26,7 +20,8 @@ Elsewhere skip this step silently.
 Offer the matching saves as options in one question box when the explanation:
 
 - shows a gap that isn't in the list: the gap to `~/inbox` (exact topic, why, and source);
-- covers something probably new to the user (unprobed, learnable, or missing from the list) and likely to recur: an SRS card (prompt plus answer, drafted in the reply) posted to the learn app's `POST /cards` (request shape: the learn README's "Adding an approved card (for agents)"); when the app is unreachable, a Markdown draft in `~/inbox/learning/` for `learn import-cards`;
+- covers something probably new to the user (unprobed, learnable, or missing from the list) and likely to recur: an SRS card (prompt plus answer, drafted in the reply) added with the `learn` MCP `add_card` tool; when the server is unreachable, a Markdown draft in `~/inbox/learning/` for `learn import-cards`;
+- coins or settles on a term with the user: a glossary term (term, one-to-three-sentence definition, aliases) added with `add_term`, after checking `list_glossary` for it. Flash cards that mention it then show the definition on hover;
 - is worth keeping as reference: a `~/wiki` page.
 
 Save only what the user picks, and say where it landed. A gap that comes up mid-debug is not automatically study material.
