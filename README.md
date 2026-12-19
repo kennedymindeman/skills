@@ -42,7 +42,7 @@ npx skills add kennedymindeman/skills -g -a github-copilot -s research -y
 - **import-schedule** — turn a schedule screenshot into Google Calendar events, writing nothing until the parsed list is confirmed.
 - **read-document** — extract text from PDF/docx/pptx/xlsx before reading; visual reads only for scans/layout.
 - **watch** — arm a background watch (Bash until-loop or Monitor) instead of polling for an external condition.
-- **unslop** — user-invoked (`/unslop`) rewrite of a given draft to remove AI writing patterns; the always-on checks live in the Direct output style in dotfiles-shared.
+- **unslop** catches AI writing patterns. For consistent use, add "Apply `unslop` to every reply and every file you write. Read it once per session and reuse the checks while they're in context." to your standing instructions. Use `/unslop` to edit a draft.
 - **browser-session** — Playwright automation under per-site storageState bot logins.
 - **possessions** — review problems with owned expensive things via their wiki pages and open questions.
 - **fetch-amazon** — read Amazon product pages and search results (browser-UA fetch + parser); canonical `/dp/ASIN` links, buybox price, specs.
