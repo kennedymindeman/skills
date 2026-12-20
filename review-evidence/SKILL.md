@@ -1,6 +1,6 @@
 ---
 name: review-evidence
-description: Records the evidence a change needs before review, merge, or shipping. Use when a change touches interactions, layout, backend code, a PreToolUse or PostToolUse hook, an app's UI, or how a list moves (collapse, reorder, insert, scroll anchoring), including direct-to-main changes.
+description: Records the evidence a change needs before review, merge, or shipping. Use when a change touches CAD models, interactions, layout, backend code, a PreToolUse or PostToolUse hook, an app's UI, or how a list moves (collapse, reorder, insert, scroll anchoring), including direct-to-main changes.
 ---
 
 # Review evidence
@@ -9,6 +9,7 @@ Every piece of evidence names the tested commit, any uncommitted changes, and wh
 
 ## By kind of change
 
+- **CAD models.** Reopen the export and independently measure critical dimensions, fit and tool access against the agreed requirements. Record units, limits, measured values, a failing variant and any untested physical assumptions.
 - **Changed interactions.** Record a short passing flow: the steps, a final screenshot, the tested commit, synthetic or live data.
 - **Layout changes.** Compare screenshots at the same viewport.
 - **Backend work.** Keep the relevant test output.
