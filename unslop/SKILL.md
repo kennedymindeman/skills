@@ -1,12 +1,18 @@
 ---
 name: unslop
-description: Cuts AI writing patterns. Use when writing any reply or file.
+description: Cuts AI writing patterns and jargon. Use when writing any reply or file, technical ones included.
 ---
 
 # Unslop
 
 Apply these checks to every reply and every file you write. Scan for weak spots, rewrite them and reread the result.
 For `/unslop` with a draft, return the revised text. Preserve the author's meaning and intended tone.
+
+## Plain words
+
+- Use everyday words by default in every answer, technical ones included. Write it the way you'd explain it to a smart reader from outside the field.
+- Swap jargon, acronyms and insider shorthand for plain words when nothing is lost.
+- Keep a technical term when it is more precise than any plain phrase, or when the reader will need it later. Explain an unfamiliar one briefly the first time, then keep using that same term.
 
 ## Content
 
@@ -20,7 +26,7 @@ For `/unslop` with a draft, return the revised text. Preserve the author's meani
 
 - Name the actor and action. Say what happens, who does it and when.
 - Prefer "use" to "leverage", "is" to "serves as". Cut filler, stacked hedges and weak adverbs. Strengthen the verb.
-- Replace abstract metaphors and stock words like "pivotal" with the specific effect. Keep precise technical terms.
+- Replace abstract metaphors and stock words like "pivotal" with the specific effect.
 - Use the same term for the same thing. Don't force contrasts or groups of three.
 - Vary sentence length. Split anything that takes two reads.
 
