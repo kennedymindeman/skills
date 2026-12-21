@@ -3,9 +3,7 @@ name: best-of-n
 description: Runs several isolated attempts at one hard task, keeps one. Use when asked to fan out, try several approaches, race agents, or take the best of N, or when a task with an objective check (a failing test, a reproducible bug, a benchmark) has beaten one attempt or its stakes justify several.
 ---
 
-More attempts raise the odds that one of them is right; picking it is the hard part. So **selection** carries this skill: tests filter, then a blind reviewer picks by running the candidates, never by reading their style. Each attempt follows a different **plan**, because N copies of one brief tend to fail the same way. Routine tickets go through one builder; best-of-n costs about N times the tokens.
-
-You are the orchestrator. Builders and the reviewer are subagents; you hold the briefs, the label key, and the final call. Every command below is one Bash call; `<angle brackets>` are literal paths or names you substitute, since shell variables don't survive between calls.
+Use one builder for routine tickets. This workflow costs about N times the tokens. As orchestrator, keep the briefs, label key and final call. Dispatch builders and a blind reviewer as subagents. Require execution evidence for selection and ignore coding style. Run each command in a separate Bash call. Replace placeholders with literal paths or names because shell variables don't persist.
 
 ## 1. Pin the task and the check
 
@@ -21,7 +19,7 @@ For a non-code task (a design, research, a plan), the acceptance check is a writ
 
 ## 2. Write N briefs, one plan each
 
-N is 3 by default and at most 5. Every brief shares the task, the acceptance check, and the base SHA word for word, and commits to a **different named plan**: a different algorithm, layer, library, or point of attack. Name the plans to yourself first; when two would land as the same diff, replace one.
+Default to 3 attempts, at most 5. Copy the task, check and base SHA verbatim into each brief. First name a distinct plan for each attempt, varying the algorithm, layer, library or approach. If two plans would produce the same diff, replace one.
 
 Each brief is the `frontier` skill's cage, including its one-command-per-call discipline (the worktree isolation guard refuses compound commands). Three cage lines change: its `Base:` line gives way to the Branch line below, and the builder reports in its reply rather than opening a PR, so the PR link and Validation-in-PR lines drop. Add these lines:
 
@@ -38,7 +36,7 @@ A brief never mentions the other attempts, their plans, or their branches.
 
 ## 3. Dispatch the builders
 
-`cd <repo>` first: `isolation: worktree` makes its worktree from the Bash working directory. The repo must sit inside the session's allowed working directories; otherwise Claude Code resets the cwd after the `cd` and every worktree comes from the wrong repo. Run `pwd` to confirm the `cd` held. Then send every builder in one message, one Agent call each:
+Run `cd <repo>`, then verify with `pwd`. Worktree isolation uses the Bash working directory, which resets outside allowed paths. Dispatch all builders in one message, one Agent call each.
 
 ```
 Agent({
@@ -54,7 +52,7 @@ Keep working while they run. Each completion notification carries the agent's wo
 
 ## 4. Filter by the check
 
-For each attempt that reports a commit, run `git -C <worktree> status --porcelain` and require empty output: the export and the PR use commits, so uncommitted work would pass here and vanish later. Then run the acceptance check yourself in that worktree, plus the repo's own test suite. The builder's quoted output is a claim; your run is the filter. Drop every candidate that fails, has a dirty tree, or reported `blocked`.
+Drop blocked attempts. For each reported commit, require empty `git -C <worktree> status --porcelain` output because only commits reach review. Run the acceptance check and repo suite yourself in each clean worktree. Drop dirty trees and failures.
 
 - No candidate passes: skip to step 7 and report each attempt's plan and failure output. Stop there.
 - One passes: it is the winner. Skip to step 6.
@@ -82,7 +80,7 @@ git -C <letters>/<letter> add -A
 git -C <letters>/<letter> commit -qm candidate
 ```
 
-The reviewer inherits your Bash working directory, and the source repo or a candidate worktree would show it every try's branch. So `cd <letters>` and confirm with `pwd` before dispatching one reviewer:
+The reviewer inherits your working directory. To hide source branches, run `cd <letters>` and confirm with `pwd` before dispatching one reviewer.
 
 ```
 Agent({
