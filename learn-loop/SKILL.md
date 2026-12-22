@@ -1,6 +1,6 @@
 ---
 name: learn-loop
-description: Checks prior knowledge and offers practice for important gaps. Use when teaching, correcting a misunderstanding, revisiting a forgotten idea, explaining a word while reading, or drafting a study card in chat.
+description: Checks prior knowledge and offers practice for important gaps. Use when teaching, correcting a misunderstanding, revisiting a forgotten idea, explaining a word while reading, or drafting or revising a study card in chat.
 ---
 
 # Learn loop
@@ -45,13 +45,14 @@ Each card is atomic: one question asking for one thing, with one answer the user
 3. Try to answer the question a different way. Accept equivalent wording. If a genuinely different answer fits, add the missing constraint. For example, "Which Git command undoes a commit?" allows several answers. "Which Git command creates a new commit that reverses an earlier commit?" asks for `git revert`.
 4. Repeat these checks after any edit. Leave unresolved drafts out of reviews.
 
-## Practice once before saving
+## Link to browser practice
 
-1. Ask just the question in a free-text box. Let the learner answer, say "I don't know" or skip. Wait. Keep the answer, notes and hints hidden during the attempt.
-2. Compare the reply with the question as written. Credit a valid alternative. If it exposes ambiguity, explain why it fits, narrow the question and check the new draft again. Give the revised card its own attempt.
-3. Show the front, back and source with brief feedback. Ask **Save, Edit or Skip**. An answer to the practice question never counts as permission. Skip or silence leaves the deck untouched. For Edit, revise and repeat from the draft checks.
-4. Only after an explicit Save, send the approved version to Learn's `add_card`. Without MCP, use the same API's `POST /cards`. If Learn refuses a card, show the reason and recheck any revision.
-5. If Learn is offline before sending, save the approved draft in `~/inbox/learning/` using Learn's `import-cards` format and say it is pending import. If the reply is lost after sending, report the uncertain result. Wait until a search confirms the card is absent before retrying or writing a pending copy.
+1. Send the checked `prompt`, `answer`, `source`, `idea_units` and optional `notes` to Learn's `draft_card` MCP tool. If the tool is missing, use `POST /drafts` on the Learn API with the same fields.
+2. Resolve the returned `path` (`/drafts/<id>/page`) against Learn's browser address in `~/wiki/learn.md`. The API's localhost address may point at a different machine in the browser. Offer the draft with a single Markdown link titled "Practice this card in Learn". Keep the question, answer and hints out of the invitation.
+3. Leave the attempt, feedback and **Save, Edit or Skip** to the browser. Only Save there adds the card. Never call `add_card`, post to `/cards` or write an inbox copy for these drafts, even if Learn is offline.
+4. Edit retires the draft. When the learner returns to chat for changes, credit any valid alternative and narrow ambiguous wording. Repeat all draft checks and send a fresh practice link.
+
+If a request fails, report the error. For a lost reply or a status request, check `GET /drafts/<id>` when you have the ID. Reuse the link for `question` or `feedback`. Stop for `saved` or `skipped`. For `edit`, wait for the learner's changes. Links expire after 24 hours. A 404 cannot tell you whether the learner saved the card. Check the deck before replacing a missing draft and hold off while the outcome is unclear.
 
 ## Word lookups
 
