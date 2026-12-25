@@ -152,6 +152,20 @@ class RedditTest(unittest.TestCase):
         ]
         self.assertEqual(body.splitlines(), lines)
 
+    def test_addresses_point_at_reddit_not_the_mirror(self):
+        cases = {
+            "/img/a.jpg": "https://i.redd.it/a.jpg",
+            "/preview/pre/a.png?s=9": "https://preview.redd.it/a.png?s=9",
+            "/preview/external-pre/a.jpg?s=1": "https://external-preview.redd.it/a.jpg?s=1",
+            "/r/other/comments/xyz/": "https://www.reddit.com/r/other/comments/xyz/",
+            "https://x.test/a": "https://x.test/a",
+        }
+        for href, address in cases.items():
+            with self.subTest(href=href):
+                link = f'<a id="post_url" href="{href}">x</a>'
+                self.pages["one.test", THREAD] = 200, page(comment("a"), 1) + link
+                self.assertIn(f"\n{address}\n", self.run_cli("thread", URL).output)
+
     def test_link_post_shows_its_link(self):
         link = '<a id="post_url" href="https://x.test/story">x.test</a>'
         self.pages["one.test", THREAD] = 200, page(comment("a"), 1) + link

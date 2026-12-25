@@ -30,6 +30,15 @@ THREAD_PATH = re.compile(r"^(/(?:r|u|user)/[^/]+)?/comments/[a-z0-9]+(/[^/]*)?",
 SHARE_PATH = re.compile(r"^/(?:r|u|user)/[^/]+/s/[A-Za-z0-9]+")
 
 
+# Mirrors rewrite Reddit's own addresses to local paths. The first match wins.
+LOCAL_PATHS = (
+    ("/preview/external-pre/", "https://external-preview.redd.it/"),
+    ("/preview/pre/", "https://preview.redd.it/"),
+    ("/img/", "https://i.redd.it/"),
+    ("/", "https://www.reddit.com/"),
+)
+
+
 class MirrorError(Exception):
     """A mirror did not return the page that was asked for."""
 
@@ -98,14 +107,19 @@ def score_of(node, selector: str) -> str:
     return "hidden" if title == "Hidden" else title or found.get_text(" ", strip=True)
 
 
+def original_address(href: str) -> str:
+    for local, original in LOCAL_PATHS:
+        if href.startswith(local):
+            return original + href.removeprefix(local)
+    return href
+
+
 def body_of(node, selector: str) -> str:
     found = node.select_one(selector)
     if not found:
         return ""
     for link in found.select("a[href]"):
-        address = link["href"]
-        if address.startswith("/"):
-            address = f"https://www.reddit.com{address}"
+        address = original_address(link["href"])
         if address not in link.get_text():
             link.append(f" ({address})")
     for block in found.select("p, li, pre, blockquote, tr, br, h1, h2, h3, h4, h5, h6"):
@@ -169,7 +183,9 @@ def parse_thread(soup: BeautifulSoup, path: str) -> Thread:
     if not title or not count:
         raise MirrorError("page has no thread")
     link = soup.select_one("#post_url[href]")
-    body = "\n".join(filter(None, [link["href"] if link else "", body_of(soup, ".post_body")]))
+    body = "\n".join(
+        filter(None, [original_address(link["href"]) if link else "", body_of(soup, ".post_body")])
+    )
     return Thread(title, body, score_of(soup, ".post_score"), path, count[0])
 
 
