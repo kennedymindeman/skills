@@ -34,6 +34,14 @@ class MirrorError(Exception):
     """A mirror did not return the page that was asked for."""
 
 
+class NoCommentsError(MirrorError):
+    """The post loaded but its comments did not. Holds the post in case every mirror agrees."""
+
+    def __init__(self, thread: "Thread"):
+        super().__init__("thread came back without its comments")
+        self.thread = thread
+
+
 @dataclass
 class Comment:
     id: str
@@ -49,9 +57,10 @@ class Thread:
     body: str
     score: str
     path: str
-    total: int
+    total: str
     comments: dict[str, Comment] = field(default_factory=dict)
     failed_pages: int = 0
+    empty_pages: int = 0
     unread_pages: int = 0
 
 
@@ -93,10 +102,19 @@ def body_of(node, selector: str) -> str:
     found = node.select_one(selector)
     if not found:
         return ""
-    blocks = found.select("p, li, pre, h1, h2, h3, h4, td, th")
-    leaves = [b for b in blocks if not b.select_one("p, li, pre")]
-    lines = [b.get_text("", strip=False).strip() for b in leaves]
-    return "\n".join(line for line in lines if line) or found.get_text(" ", strip=True)
+    for link in found.select("a[href]"):
+        address = link["href"]
+        if address.startswith("/"):
+            address = f"https://www.reddit.com{address}"
+        if address not in link.get_text():
+            link.append(f" ({address})")
+    for block in found.select("p, li, pre, blockquote, tr, br, h1, h2, h3, h4, h5, h6"):
+        block.insert_before("\n")
+        block.insert_after("\n")
+    for cell in found.select("td, th"):
+        cell.append(" ")
+    lines = (line.rstrip() for line in found.get_text().splitlines())
+    return "\n".join(line for line in lines if line)
 
 
 def title_of(node) -> str:
@@ -125,17 +143,20 @@ def comments_in(soup: BeautifulSoup) -> list[Comment]:
 
 
 def more_links(soup: BeautifulSoup) -> list[str]:
-    return [a["href"].split("#")[0] for a in soup.select("a.deeper_replies[href]")]
+    links = [a["href"].split("#")[0] for a in soup.select("a.deeper_replies[href]")]
+    return [link for link in links if re.match(r"/[^/]", link)]
 
 
 def thread_path(url: str) -> str:
     """Turn any Reddit thread or share link into a mirror path without tracking parameters."""
-    parts = urlsplit(url if "://" in url else f"https://{url}")
+    try:
+        parts = urlsplit(url if "://" in url else f"https://{url}")
+    except ValueError as error:
+        raise click.BadParameter(f"not a link: {url}") from error
     host = (parts.hostname or "").lower()
-    if host == "redd.it":
-        return f"/comments/{parts.path.strip('/')}"
-    is_reddit = host == "reddit.com" or host.endswith(".reddit.com")
-    match = THREAD_PATH.match(parts.path) or SHARE_PATH.match(parts.path)
+    path = f"/comments{parts.path}" if host == "redd.it" else parts.path
+    is_reddit = host in {"redd.it", "reddit.com"} or host.endswith(".reddit.com")
+    match = THREAD_PATH.match(path) or SHARE_PATH.match(path)
     if not is_reddit or not match:
         raise click.BadParameter(f"not a Reddit thread link: {url}")
     return match.group(0).rstrip("/") + "/"
@@ -143,27 +164,45 @@ def thread_path(url: str) -> str:
 
 def parse_thread(soup: BeautifulSoup, path: str) -> Thread:
     title = title_of(soup)
-    count = re.search(r"\d+", text_of(soup, "#comment_count").replace(",", ""))
+    # Mirrors shorten large totals, for example "2.4k comments".
+    count = re.search(r"\d[\d.,]*[km]?", text_of(soup, "#comment_count"), re.IGNORECASE)
     if not title or not count:
         raise MirrorError("page has no thread")
-    return Thread(title, body_of(soup, ".post_body"), score_of(soup, ".post_score"), path, int(count[0]))
+    link = soup.select_one("#post_url[href]")
+    body = "\n".join(filter(None, [link["href"] if link else "", body_of(soup, ".post_body")]))
+    return Thread(title, body, score_of(soup, ".post_score"), path, count[0])
+
+
+def resolve_share(mirror: Mirror, path: str) -> str:
+    """Follow a share link to its thread, which may be shared from a single comment."""
+    if not SHARE_PATH.match(path):
+        return path
+    _, final_path = mirror.page(path)
+    match = THREAD_PATH.match(final_path)
+    if not match:
+        raise MirrorError("share link did not lead to a thread")
+    return match.group(0).rstrip("/") + "/"
 
 
 def read_thread(mirror: Mirror, path: str, sort: str, max_pages: int) -> Thread:
+    path = resolve_share(mirror, path)
     soup, final_path = mirror.page(f"{path}?{urlencode({'sort': sort})}")
     thread = parse_thread(soup, final_path)
     queue, seen, pages = deque(), set(), 1
     collect(thread, soup, queue, seen)
-    if thread.total and not thread.comments:
-        raise MirrorError("thread came back without its comments")
+    if thread.total != "0" and not thread.comments:
+        raise NoCommentsError(thread)
     while queue and pages < max_pages:
         pages += 1
         try:
-            soup, _ = mirror.page(queue.popleft())
+            soup, final_path = mirror.page(queue.popleft())
+            parse_thread(soup, final_path)
         except MirrorError:
             thread.failed_pages += 1
             continue
+        known = len(thread.comments), len(seen)
         collect(thread, soup, queue, seen)
+        thread.empty_pages += known == (len(thread.comments), len(seen))
     thread.unread_pages = len(queue)
     return thread
 
@@ -180,7 +219,7 @@ def collect(thread: Thread, soup: BeautifulSoup, queue: deque, seen: set[str]) -
 def read_listing(mirror: Mirror, path: str) -> list[str]:
     soup, _ = mirror.page(path)
     posts = [post for post in soup.select("div.post[id]") if post.select_one("a.post_comments")]
-    if not posts:
+    if not posts and "No results were found" not in soup.get_text():
         raise MirrorError("no posts")
     return [describe_post(post) for post in posts]
 
@@ -193,16 +232,30 @@ def describe_post(post) -> str:
     return f"{title_of(post)}\n  {facts}\n  https://www.reddit.com{link['href']}"
 
 
+def stay_on_mirrors(request: httpx.Request) -> None:
+    if f"{request.url.scheme}://{request.url.netloc.decode()}" not in MIRRORS:
+        raise MirrorError(f"redirected to {request.url.host}")
+
+
 def first_working(read):
     """Return (host, result) from the first mirror where read(mirror) succeeds."""
-    failures = []
-    headers = {"User-Agent": USER_AGENT}
-    with httpx.Client(headers=headers, timeout=TIMEOUT_SECONDS, follow_redirects=True) as client:
+    failures, without_comments = [], None
+    options = {
+        "headers": {"User-Agent": USER_AGENT},
+        "timeout": TIMEOUT_SECONDS,
+        "follow_redirects": True,
+        "event_hooks": {"request": [stay_on_mirrors]},
+    }
+    with httpx.Client(**options) as client:
         for host in MIRRORS:
             try:
                 return host, read(Mirror(host, client))
             except MirrorError as error:
                 failures.append(f"{host}: {error}")
+                if isinstance(error, NoCommentsError):
+                    without_comments = without_comments or (host, error.thread)
+    if without_comments:
+        return without_comments
     raise click.ClickException("every mirror failed\n" + "\n".join(failures))
 
 
@@ -228,6 +281,8 @@ def render_thread(host: str, thread: Thread) -> str:
         gaps.append(f"{thread.unread_pages} more pages left, raise --max-pages")
     if thread.failed_pages:
         gaps.append(f"{thread.failed_pages} pages failed")
+    if thread.empty_pages:
+        gaps.append(f"{thread.empty_pages} pages added nothing")
     header = [
         thread.title,
         f"https://www.reddit.com{thread.path}",
@@ -238,7 +293,8 @@ def render_thread(host: str, thread: Thread) -> str:
 
 @click.group(help=__doc__)
 def cli() -> None:
-    pass
+    # Windows writes redirected output in a legacy code page that has no emoji.
+    sys.stdout.reconfigure(encoding="utf-8")
 
 
 @cli.command()
@@ -261,7 +317,7 @@ def thread(url: str, sort: str, max_pages: int) -> None:
 def search(subreddit: str, terms: str, sort: str, period: str) -> None:
     """Search one subreddit. Reddit-wide search through mirrors returns unrelated posts."""
     query = urlencode({"q": terms, "restrict_sr": "on", "sort": sort, "t": period})
-    print_listing(f"/r/{subreddit.removeprefix('r/')}/search?{query}")
+    print_listing(f"{subreddit_path(subreddit)}/search?{query}")
 
 
 @cli.command()
@@ -269,12 +325,16 @@ def search(subreddit: str, terms: str, sort: str, period: str) -> None:
 @click.option("--time", "period", type=click.Choice(["day", "week", "month", "year", "all"]), default="week")
 def top(subreddit: str, period: str) -> None:
     """List a subreddit's top posts."""
-    print_listing(f"/r/{subreddit.removeprefix('r/')}/top?{urlencode({'t': period})}")
+    print_listing(f"{subreddit_path(subreddit)}/top?{urlencode({'t': period})}")
+
+
+def subreddit_path(name: str) -> str:
+    return f"/r/{name.strip('/').removeprefix('r/')}"
 
 
 def print_listing(path: str) -> None:
     host, posts = first_working(lambda mirror: read_listing(mirror, path))
-    click.echo("\n\n".join(posts))
+    click.echo("\n\n".join(posts) or "No posts found.")
     print(f"Read through {host}", file=sys.stderr)
 
 

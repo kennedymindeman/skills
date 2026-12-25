@@ -58,7 +58,8 @@ class RedditTest(unittest.TestCase):
         key = (request.url.host, request.url.path)
         self.requested.append(key)
         status, body = self.pages.get(key, (503, "down"))
-        return httpx.Response(status, text=body)
+        headers = {"location": body} if status == 302 else {}
+        return httpx.Response(status, text=body, headers=headers)
 
     def run_cli(self, *args):
         return CliRunner().invoke(reddit.cli, args)
@@ -102,17 +103,78 @@ class RedditTest(unittest.TestCase):
         self.pages["one.test", THREAD] = 200, page("", 0)
         self.assertIn("Read 0 of 0 comments", self.run_cli("thread", URL).output)
 
+    def test_keeps_a_shortened_total(self):
+        self.pages["one.test", THREAD] = 200, page(comment("a"), "2.4k")
+        self.assertIn("Read 1 of 2.4k comments", self.run_cli("thread", URL).output)
+
+    def test_counts_challenge_and_repeated_pages(self):
+        links = more(f"{THREAD}a/") + more(f"{THREAD}b/")
+        self.pages["one.test", THREAD] = 200, page(comment("a", links), 9)
+        self.pages["one.test", f"{THREAD}a/"] = 200, "Making sure you're not a bot!"
+        self.pages["one.test", f"{THREAD}b/"] = 200, page(comment("a"), 9)
+        output = self.run_cli("thread", URL).output
+        self.assertIn("1 pages failed; 1 pages added nothing.", output)
+
+    def test_prints_the_post_when_no_mirror_has_the_comments(self):
+        self.pages["one.test", THREAD] = self.pages["two.test", THREAD] = 200, page("", 1)
+        output = self.run_cli("thread", URL).output
+        self.assertIn("Post text", output)
+        self.assertIn("Read 0 of 1 comments", output)
+
+    def test_comment_share_link_reads_the_whole_thread(self):
+        self.pages["one.test", "/r/test/s/AbC/"] = 302, f"{THREAD}b/?context=3"
+        self.pages["one.test", f"{THREAD}b/"] = 200, page(comment("b"), 2)
+        self.pages["one.test", THREAD] = 200, page(comment("a") + comment("b"), 2)
+        output = self.run_cli("thread", "https://www.reddit.com/r/test/s/AbC").output
+        self.assertIn("Read 2 of 2 comments", output)
+
+    def test_never_leaves_the_mirrors(self):
+        self.pages["one.test", THREAD] = 302, "https://evil.test/x"
+        self.pages["two.test", THREAD] = (
+            200,
+            page(comment("a", more("@evil.test/x") + more("//evil.test/x")), 1),
+        )
+        self.assertIn("through https://two.test.", self.run_cli("thread", URL).output)
+        self.assertNotIn("evil.test", [host for host, _ in self.requested])
+
+    def test_body_keeps_links_and_nested_lists(self):
+        html = (
+            '<div class="post_body"><p>Use <a href="https://x.test/a">this</a></p><h6>Small</h6>'
+            '<ul><li>Parent<ul><li>child</li></ul></li></ul><a href="/r/test">r/test</a></div>'
+        )
+        body = reddit.body_of(reddit.BeautifulSoup(html, "html.parser"), ".post_body")
+        lines = [
+            "Use this (https://x.test/a)",
+            "Small",
+            "Parent",
+            "child",
+            "r/test (https://www.reddit.com/r/test)",
+        ]
+        self.assertEqual(body.splitlines(), lines)
+
+    def test_link_post_shows_its_link(self):
+        link = '<a id="post_url" href="https://x.test/story">x.test</a>'
+        self.pages["one.test", THREAD] = 200, page(comment("a"), 1) + link
+        self.assertIn("https://x.test/story", self.run_cli("thread", URL).output)
+
+    def test_search_without_matches_is_not_a_mirror_failure(self):
+        self.pages["one.test", "/r/test/search"] = 200, "<p>No results were found.</p>"
+        result = self.run_cli("search", "/r/test", "zzz")
+        self.assertEqual(result.exit_code, 0)
+        self.assertIn("No posts found.", result.output)
+
     def test_thread_links(self):
         cases = {
             f"{URL}?utm_source=share&token=x": THREAD,
             "old.reddit.com/r/test/comments/abc": "/r/test/comments/abc/",
-            "https://redd.it/abc": "/comments/abc",
+            "https://redd.it/abc": "/comments/abc/",
             "https://www.reddit.com/r/test/s/AbC123?x=1": "/r/test/s/AbC123/",
         }
         for url, path in cases.items():
             with self.subTest(url=url):
                 self.assertEqual(reddit.thread_path(url), path)
-        for url in ("https://notreddit.com/r/test/comments/abc/", "https://www.reddit.com/r/test/"):
+        bad = ("https://notreddit.com/r/test/comments/abc/", "https://www.reddit.com/r/test/")
+        for url in (*bad, "https://redd.it/", "https://[bad"):
             with self.subTest(url=url), self.assertRaises(click.BadParameter):
                 reddit.thread_path(url)
 

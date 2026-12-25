@@ -57,7 +57,7 @@ Every branch caps at 1080p. That is the resolution where conference posters and 
 
 ## Reddit
 
-Read public threads with the script beside this file. Pass public links only. It takes `reddit.com`, `redd.it` and `/s/` share links, tries each Redlib mirror in turn and follows every "more replies" link, which a single page leaves out.
+Read public threads with the script beside this file. Pass public links only. On Windows run the commands in Git Bash. It takes `reddit.com`, `redd.it` and `/s/` share links, tries each Redlib mirror in turn and follows every "more replies" link, which a single page leaves out.
 
 ```sh
 uv run --script ~/.claude/skills/fetch-media/scripts/reddit.py thread '<URL>' > thread.txt
@@ -89,8 +89,8 @@ Many forums answer a plain request with structured data. Try these before a brow
 
 - Discourse: append `.json` to a topic URL, or use `/search.json?q=<terms>`. A topic returns its first 20 posts, and `post_stream.stream` lists every post id. Fetch the rest from `/t/<topic id>/posts.json?post_ids[]=<id>`.
 - Hacker News: `https://hn.algolia.com/api/v1/items/<id>` returns a whole thread, and `/api/v1/search?query=<terms>` searches.
-- Stack Exchange: `https://api.stackexchange.com/2.3/questions/<id>/answers?site=<site>&filter=withbody`.
-- Lemmy: `https://<instance>/api/v3/comment/list?post_id=<id>`.
+- Stack Exchange: `https://api.stackexchange.com/2.3/questions/<id>/answers?site=<site>&filter=withbody&pagesize=100`. Add `&page=2` and up while `has_more` is true.
+- Lemmy: `https://<instance>/api/v3/comment/list?post_id=<id>&type_=All&limit=50&page=1`. Raise `page` until a page comes back empty. Nothing in the reply says more remain.
 
 ## Delegating
 
