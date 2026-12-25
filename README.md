@@ -41,6 +41,7 @@ npx skills add kennedymindeman/skills -g -a github-copilot -s research -y
 - **distill-video** — turn a YouTube link into a thesis plus timestamped evidence and a transcript-backed Q&A, instead of watching the whole thing.
 - **import-schedule** — turn a schedule screenshot into Google Calendar events, writing nothing until the parsed list is confirmed.
 - **read-document** — extract text from PDF/docx/pptx/xlsx before reading; visual reads only for scans/layout.
+- **catch-up** — re-check an old thread against what is true now, then finish it, close it, or say the one thing left.
 - **watch** — arm a background watch (Bash until-loop or Monitor) instead of polling for an external condition.
 - **unslop** catches AI writing patterns. For consistent use, add "Apply `unslop` to every reply and every file you write. Read it once per session and reuse the checks while they're in context." to your standing instructions. Use `/unslop` to edit a draft.
 - **browser-session** — Playwright automation under per-site storageState bot logins.
