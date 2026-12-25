@@ -37,7 +37,7 @@ npx skills add kennedymindeman/skills -g -a github-copilot -s research -y
 - **frontier** — run a repo's issue frontier via subagents: audit the board,
   dispatch one caged builder per ticket, review, merge, and keep the tracker
   honest.
-- **fetch-media** — read YouTube transcripts/frames and Reddit threads that WebFetch/curl can't.
+- **fetch-media**: read YouTube transcripts and frames, whole Reddit threads, and forums with public APIs.
 - **distill-video** — turn a YouTube link into a thesis plus timestamped evidence and a transcript-backed Q&A, instead of watching the whole thing.
 - **import-schedule** — turn a schedule screenshot into Google Calendar events, writing nothing until the parsed list is confirmed.
 - **read-document** — extract text from PDF/docx/pptx/xlsx before reading; visual reads only for scans/layout.
