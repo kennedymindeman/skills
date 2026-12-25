@@ -1,11 +1,13 @@
 ---
 name: learn-loop
-description: Checks prior knowledge and offers practice for important gaps. Use when teaching, correcting a misunderstanding, revisiting a forgotten idea, explaining a word while reading, or drafting or revising a study card in chat.
+description: Checks prior knowledge and offers practice for important gaps. Use when teaching, correcting a misunderstanding, revisiting a forgotten idea, explaining a word while reading, saving something the user wants to learn later, or drafting or revising a study card in chat.
 ---
 
 # Learn loop
 
 Skip routine work, status updates and code review reports. Answer the user's question first.
+
+If the user wants to learn something later, finish the task now, save the example in `~/inbox` and say where.
 
 ## Before explaining
 

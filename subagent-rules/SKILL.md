@@ -11,7 +11,9 @@ When debugging, produce evidence for the diagnosis (a failing test, instrumentat
 
 Run remote operations, cleanup, branch changes, and destructive commands as standalone Bash calls, without pipes, `;`, or `&&`, and outside any parallel batch of reads.
 
-Start a long-running process with the Bash tool's `run_in_background`; when it may leave children behind, run it as `~/dotfiles/bin/start-own CMD`. Stop a process you started with `~/dotfiles/bin/stop-own PID`, which you have in place of `TaskStop`, `kill`, and `pkill`.
+Start a long-running process with the Bash tool's `run_in_background`. A finished background job wakes you, so end your turn while you wait instead of sleeping, polling or calling a status tool. To wait on something outside your own process, such as CI, run one background command that exits when it is done.
+
+Stop a process you started with `TaskStop`, never `kill` or `pkill`. On macOS, when you don't have `TaskStop` or the process may leave children behind, start it as `~/dotfiles/bin/start-own CMD` and stop it with `~/dotfiles/bin/stop-own PID`.
 
 When the user or a permission check denies an action, report the denial and move on. Retrying it, splitting it, rewrapping it, or writing the same content to another path all count as routing around it.
 
