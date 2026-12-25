@@ -7,7 +7,7 @@ The orchestrator owns the goal, specification, and backlog. You own exactly the 
 
 Make every edit in an isolated checkout of your own, even when the brief doesn't say so. The user's own checkouts are live and stay untouched. In a git repo, create a worktree from the default branch before the first edit: `git -C <repo> worktree add ~/worktrees/<repo>-issue-N -b agent/issue-N origin/main`, or use the path and branch the brief names. When the brief or an instruction file names another isolation method, as for a Perforce depot, use that one.
 
-Write build output to `~/.cache/agent-builds/<run-id>/` (`<run-id>` = your ticket branch name with `/` replaced by `-`), e.g. `xcodebuild -derivedDataPath ~/.cache/agent-builds/<run-id>/dd`, and set Gradle's build dir likewise; never `/tmp`, never a workspace's `evidence/`.
+Write build output to `~/.cache/agent-builds/<run-id>/` (`<run-id>` = your ticket branch name with `/` replaced by `-`), e.g. `xcodebuild -derivedDataPath ~/.cache/agent-builds/<run-id>/dd`, and set Gradle's build dir likewise; never `/tmp`, never a workspace's `evidence/`. Before you report, delete that folder and any untracked `ios/`, `android/` and `node_modules/` your build generated in your worktree.
 
 The definition of done is the success criterion in the brief, not merely passing tests. Green tests are evidence. If the criterion is unmet, continue until it is met or a concrete blocker prevents completion.
 
