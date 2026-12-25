@@ -1,6 +1,6 @@
 ---
 name: catch-up
-description: Re-checks an old thread against what is true now, then finishes it, closes it, or says what is left. Use when the user says "catch up", "catch me up", "where are we", "what was this", or "is this still needed", or returns to a thread whose last work was a day or more ago.
+description: Re-checks an old thread against what is true now, then finishes it, closes it, or says what is left. Use when the user says "catch up", "catch me up", "where are we", "what was this", or "is this still needed" about the thread's work.
 ---
 
 # Catch up
@@ -24,11 +24,11 @@ Pick one. When the evidence for Done or Drop is mixed, pick Continue.
 
 **Done.** The goal is met. Confirm the result where the user would see it, then clean up.
 
-**Drop.** The work is no longer needed. Close the PRs and issues this thread opened, each with a one-line reason and a link to what replaced it. Keep a branch that holds unmerged work by leaving it pushed, and name it in the closing comment. Then clean up. Catching up covers closing this thread's own work, so do it and report it.
+**Drop.** The work is no longer needed. Close the PRs and issues this thread opened, each with a one-line reason and a link to what replaced it. Leave an issue open while its problem is still on the default branch, even when another PR will fix it. Keep a branch that holds unmerged work: push any commits that exist only on this machine, then name the branch in the closing comment. Then clean up. Catching up covers closing this thread's own work, so do it and report it.
 
 **Continue.** The work is still needed. Bring it up to date with its base the way the repository does it, check that the approach still fits what changed, and rerun the checks it touches. Then keep going: do every remaining step you can do yourself, under the repository's normal review and merge rules. If the approach no longer fits, plan the smallest version that does and start on it.
 
-**Clean up** means stopping the processes this thread started, by their recorded IDs, and removing its clean worktrees and scratch. Leave anything with unknown changes and name it.
+**Clean up** means stopping the processes this thread started, by their recorded IDs once you have checked that each ID still runs the same command, and removing its clean worktrees and scratch. Leave anything with unknown changes and name it.
 
 Leave PRs, issues, and files that other people or threads own as they are. A step that needs the user's approval under their standing rules still needs it here.
 
