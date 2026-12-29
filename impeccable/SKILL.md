@@ -65,4 +65,6 @@ Choose the mode from the requested surface, not the product, and store it in the
 
 Routing: With no argument, read `reference/routing.md` and present its menu (never auto-run). For workflow or command-selection questions, read `reference/routing.md#workflow-questions`. Otherwise treat the request as general design work: missing PRODUCT.md routes new surfaces or replacement worlds through `init` then `new-work`, while narrow refinements proceed on incumbent code and offer `init` afterward. Resume after `init` without rerunning `context`.
 
+**This copy is installed for every project.** `impeccable hooks on` would therefore edit the user's global agent settings and run in all projects, and `hooks off` leaves that in place. Check edits with `impeccable detect --json --changed` at the end of the work instead, even when `impeccable context` suggests `hooks on`. Run `hooks on`, or save `hook.consent`, only after the user agrees to the global change.
+
 Utilities: `.agents/skills/impeccable/scripts/impeccable pin <pin|unpin> <command>` creates or removes a standalone shortcut (relay stderr on error). For `hooks` or `doctor` (including questions about stale artifacts), load `reference/<name>.md`. Never repair `CONTEXT_STALE` drift as a side effect of design work (items marked `auto` fix on write).

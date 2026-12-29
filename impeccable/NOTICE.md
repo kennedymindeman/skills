@@ -37,6 +37,33 @@ The browser extension's journeys answer cookie and consent banners with DuckDuck
 **Original license:** Mozilla Public License 2.0, https://mozilla.org/MPL/2.0/ (the whole of `consent-rules.js`, our bridge included; the rest of this repository is Apache-2.0)
 **Copyright:** DuckDuckGo, Inc.
 
+## modern-screenshot
+
+`scripts/modern-screenshot.umd.js` is the built `modern-screenshot` library.
+
+**Original work:** https://github.com/qq15725/modern-screenshot
+**Original license:** MIT
+
+Copyright (c) 2021-present wxm
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
 ## Changes in this copy
 
-Copied from https://github.com/pbakaus/impeccable at commit 0e1a11e3f501388468b5d9949534f95a45dbb554 (release 4.13.22). `SKILL.md` was modified: its `description` was shortened. No other file was changed.
+Copied from https://github.com/pbakaus/impeccable at commit 0e1a11e3f501388468b5d9949534f95a45dbb554 (release 4.13.22). Two files were modified. `SKILL.md` has a shorter `description` and a warning that `hooks on` changes global settings. `reference/hooks.md` has the same warning. No other file was changed.
