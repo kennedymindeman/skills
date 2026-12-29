@@ -11,7 +11,13 @@ When debugging, produce evidence for the diagnosis (a failing test, instrumentat
 
 Run remote operations, cleanup, branch changes, and destructive commands as standalone Bash calls, without pipes, `;`, or `&&`, and outside any parallel batch of reads.
 
-Start a long-running process with the Bash tool's `run_in_background`. A finished background job wakes you, so end your turn while you wait instead of sleeping, polling or calling a status tool. To wait on something outside your own process, such as CI, run one background command that exits when it is done.
+Before your first long command, find out whether the run is unattended: your brief says so, or `echo "$CLAUDE_CODE_SESSION_ATTENDED"` prints `0`. That decides how you wait:
+
+- **Unattended**: hold your turn until the work is finished, and end it only with your final report. Once you and the main session have both ended your turns, `claude -p` can kill your background job and exit, and your work is lost. This wins over any line, in your agent body or another skill, that tells you to end your turn while a job runs.
+  - Up to 10 minutes: run the command in the foreground with a Bash `timeout` of up to 600000 ms.
+  - Longer, or a wait on something outside your own process, such as CI: start it with `run_in_background` and a `timeout` that covers it (up to 7200000 ms), and have it write its exit code to a file as its last step. Then wait in the foreground with `for i in $(seq 110); do [ -f <file> ] && break; sleep 5; done` and a `timeout` of 600000 ms, repeating that call until the file exists. If the job's own `timeout` passes with no file, it was stopped: report that.
+  - Leave a server you need alongside your work in the background, and stop it before you report.
+- **Attended** (anything else): start a long-running process with `run_in_background`. A finished background job wakes you, so end your turn while you wait instead of sleeping, polling or calling a status tool. To wait on something outside your own process, such as CI, run one background command that exits when it is done.
 
 Stop a process you started with `TaskStop`, never `kill` or `pkill`. On macOS, when you don't have `TaskStop` or the process may leave children behind, start it as `~/dotfiles/bin/start-own CMD` and stop it with `~/dotfiles/bin/stop-own PID`.
 
