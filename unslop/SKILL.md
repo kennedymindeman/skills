@@ -41,3 +41,4 @@ For `/unslop` with a draft, return the revised text. Preserve the author's meani
 - Cut canned openers and closers like "I hope this helps", reflexive praise, generic offers and knowledge cutoff disclaimers. Check the facts.
 - If a line could describe almost any product or project, make it specific or delete it.
 - End on the result or a concrete next step.
+- Ask whether the reader can act on this after one read. If not, move what they need to the top or rewrite it.
