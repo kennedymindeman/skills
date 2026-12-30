@@ -11,6 +11,8 @@ Cards go straight into reviews with no approval step. The user chose that on pur
 
 `$LEARN_DB` and `$LEARN_URL`, when set, point this skill at a test deck. Keep the `${...:-default}` forms in the commands below as written, so the real deck stays untouched while they are set.
 
+Before step 1, run `curl -s --max-time 10 "${LEARN_URL:-<learn-api>}/today"`. When `cards_paused_until` is a date, new cards are paused: skip this skill without comment. Null, a missing field or no answer means carry on.
+
 ## 1. Read the piece
 
 - YouTube or Reddit: `fetch-media` owns the recipe. Use the transcript, not the watch page.
