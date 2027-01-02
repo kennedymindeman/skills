@@ -17,6 +17,8 @@ Apple's iOS design philosophy rests on three pillars: **clarity** (every element
 
 **The foundation:** The best iOS apps internalize this philosophy rather than following HIG rules mechanically. Native components, system conventions, and platform consistency aren't constraints---they're the reason iOS users trust and enjoy apps that feel like they belong.
 
+**Apple's current page wins.** The guidelines change several times a year. Before you cite a rule or a number, open the matching page under https://developer.apple.com/design/human-interface-guidelines/. When you can't open it, say the point is unchecked.
+
 ## Scoring
 
 **Goal: 10/10.** Score 1 point per satisfied row of the Quick Diagnostic (6 rows), plus up to 4 points for native idiom: +1 semantic colors/text styles throughout (no hardcoded values), +1 system controls over custom reimplementations, +1 standard gestures and meaningful haptics, +1 SF Symbols and correct app-icon shape. Bands: **9-10** = native, accessible, adapts to Dark Mode and Dynamic Type, zero foreign patterns; **5-6** = works but leaks Android idioms or hardcodes color/size; **<=3** = fails safe areas, touch targets, or VoiceOver. Always state the score and the specific improvements needed to reach 10/10.
@@ -32,6 +34,7 @@ Apple's iOS design philosophy rests on three pillars: **clarity** (every element
 - Safe areas protect content from the notch, Dynamic Island, and home indicator---never place interactive elements under them
 - Standard content margins: 16-20pt from screen edges; spacing increments: 8 / 16 / 24pt
 - Minimum touch target and list row height: 44pt
+- Lay out by size class, margins and safe areas, never by device model or a fixed width; an iPhone Duo changes width while the app runs
 
 **Product applications:**
 
@@ -40,7 +43,7 @@ Apple's iOS design philosophy rests on three pillars: **clarity** (every element
 | **Status bar** | 20pt classic, 44-54pt on Dynamic Island devices | Time, signal, battery area |
 | **Navigation bar** | 44pt standard row + ~52pt large title (~96pt total) | Back button, title, actions |
 | **Content area** | Flexible, scrollable, respects safe area | Main app content |
-| **Tab bar** | 49pt height, translucent with blur | 2-5 primary destinations |
+| **Tab bar** | System height, Liquid Glass | 2-5 primary destinations |
 | **Home indicator** | 34pt inset at bottom | System gesture area |
 
 **Copy patterns:**
@@ -55,7 +58,7 @@ See [references/navigation.md](references/navigation.md) when laying out chrome-
 **Core concept:** iOS uses the San Francisco (SF Pro) typeface with semantic text styles that automatically scale for accessibility via Dynamic Type. Semantic styles give consistent platform hierarchy; Dynamic Type lets users read at their preferred size without breaking layouts.
 
 **Key insights:**
-- Large Title: 34pt Bold; Title: 17pt Medium; Body: 17pt Regular; Caption: 12-13pt; secondary text: 15pt at 60% opacity
+- Default sizes: Large Title 34pt, Title 1 28pt, Title 2 22pt, Title 3 20pt, Headline 17pt Semibold, Body 17pt, Subhead 15pt, Footnote 13pt, Caption 12 and 11pt; all Regular except Headline
 - Minimum text size 11pt (captions/secondary only)
 - Line height at least 1.3x font size; optimal line length 35-50 characters on mobile
 - Always left-aligned, non-justified text
@@ -126,9 +129,18 @@ See [references/colors-depth.md](references/colors-depth.md) when checking contr
 | **Split view** | iPad sidebar + detail | Mail, Notes on iPad |
 
 **Copy patterns:**
-- Back button text should be the previous screen's title, not "Back"
+- Use the system Back and Close buttons with their symbols; never add a text label that says "Back" or "Close"
 - Tab labels are single words ("Home", "Search"); modal titles describe the task ("New Message", "Edit Profile")
 - Use `NavigationStack` (not deprecated `NavigationView`) in SwiftUI
+
+**Bars and Liquid Glass (iOS 26 and later):**
+- System bars, sheets and controls get the glass by themselves. Prefer them to a hand-built bar
+- Glass belongs on controls and navigation that float over content, never on cards, rows or backgrounds
+- Put no solid color behind a toolbar or tab bar; the system fades content at the edge
+- Tint one or two primary actions in a view and leave the other bar items plain
+- Give custom glass an opaque version for Reduce Transparency
+
+For the code, `swiftui-expert-skill` has `references/liquid-glass.md` and `references/iphone-duo.md`.
 
 ### 5. Controls & Inputs
 

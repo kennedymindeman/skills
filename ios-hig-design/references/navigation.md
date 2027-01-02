@@ -6,10 +6,10 @@ The tab bar provides access to main app destinations.
 
 - **Position**: Bottom of screen, always visible (except modals/keyboards)
 - **Items**: 2-5 tabs maximum
-- **Overflow**: Use "More" tab if >5 destinations needed
+- **Overflow**: Avoid a More tab, because people miss what it hides; merge or drop destinations first
 - **Selected state**: Fill color indicates active tab
 - **Labels**: 10pt SF text
-- **Background**: Slightly translucent with background blur ("frosted glass")
+- **Background**: The system's Liquid Glass; add no background of your own
 
 **Behavior**:
 - Each tab remembers its navigation state
@@ -31,7 +31,7 @@ The tab bar provides access to main app destinations.
 
 | Method | Context |
 |--------|---------|
-| "Back" button (top-left) | Standard navigation |
+| System Back button (top-left, symbol only) | Standard navigation |
 | Swipe right from left edge | Standard navigation |
 | "Cancel" / "Done" button | Modal views |
 | Swipe down on content | Modals, fullscreen media |
