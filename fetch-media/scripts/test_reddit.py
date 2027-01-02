@@ -171,6 +171,21 @@ class RedditTest(unittest.TestCase):
         self.pages["one.test", THREAD] = 200, page(comment("a"), 1) + link
         self.assertIn("https://x.test/story", self.run_cli("thread", URL).output)
 
+    def test_image_post_shows_its_image_link(self):
+        image = '<a class="post_media_image" href="/img/a.jpg"><img src="/img/a.jpg"></a>'
+        self.pages["one.test", THREAD] = 200, page(comment("a"), 1) + image
+        self.assertIn("\nImage: https://i.redd.it/a.jpg\n", self.run_cli("thread", URL).stdout)
+
+    def test_shows_why_other_mirrors_failed_when_one_has_no_comments(self):
+        for partial, down in (("one.test", "two.test"), ("two.test", "one.test")):
+            with self.subTest(partial=partial):
+                self.pages = {(partial, THREAD): (200, page("", 1))}
+                result = self.run_cli("thread", URL)
+                self.assertEqual(result.exit_code, 0)
+                self.assertIn(f"https://{down}: HTTP 503", result.stderr)
+                read = f"42 points. Read 0 of 1 comments through https://{partial}."
+                self.assertEqual(result.stdout, f"A title\n{URL}\n{read}\n\nPost text\n\n")
+
     def test_search_without_matches_is_not_a_mirror_failure(self):
         self.pages["one.test", "/r/test/search"] = 200, "<p>No results were found.</p>"
         result = self.run_cli("search", "/r/test", "zzz")
