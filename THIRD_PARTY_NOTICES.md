@@ -2,7 +2,7 @@
 
 `grilling`, `domain-modeling`, `wayfinder`, `writing-for-agents`, `diagnosing-bugs`, `tdd`, `prototype`, `research`, `codebase-design`, `improve-codebase-architecture`, and `retro` are copied from Matt Pocock's skills (https://github.com/mattpocock/skills, version 1.3.1) under the MIT license; each directory's `LICENSE` holds the notice.
 
-`swiftui-expert-skill` (https://github.com/AvdLee/SwiftUI-Agent-Skill, MIT), `ios-hig-design` (https://github.com/wondelai/skills, MIT), and `impeccable` (https://github.com/pbakaus/impeccable, commit 0e1a11e3f, Apache-2.0) are copied with a shorter `description` in `SKILL.md`. `impeccable` also has a warning about its hooks. Each directory's `LICENSE` holds the upstream license; `impeccable/NOTICE.md` is upstream's notice file plus our changes.
+`swiftui-expert-skill` (https://github.com/AvdLee/SwiftUI-Agent-Skill, MIT), `ios-hig-design` (https://github.com/wondelai/skills, MIT), and `impeccable` (https://github.com/pbakaus/impeccable, commit 0e1a11e3f, Apache-2.0) are copied with a shorter `description` in `SKILL.md`. `impeccable` also has a warning about its hooks. `ios-hig-design` also has corrections checked against Apple's guidelines on 2027-01-01; some were prompted by https://github.com/dickwu/apple-design-skill (MIT), with no text copied. Each directory's `LICENSE` holds the upstream license; `impeccable/NOTICE.md` is upstream's notice file plus our changes.
 
 These skills are adapted from the pstack plugin by Lauren Tan, under the MIT license:
 
