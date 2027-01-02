@@ -183,9 +183,13 @@ def parse_thread(soup: BeautifulSoup, path: str) -> Thread:
     if not title or not count:
         raise MirrorError("page has no thread")
     link = soup.select_one("#post_url[href]")
-    body = "\n".join(
-        filter(None, [original_address(link["href"]) if link else "", body_of(soup, ".post_body")])
-    )
+    image = soup.select_one("a.post_media_image[href]")
+    parts = [
+        original_address(link["href"]) if link else "",
+        f"Image: {original_address(image['href'])}" if image else "",
+        body_of(soup, ".post_body"),
+    ]
+    body = "\n".join(filter(None, parts))
     return Thread(title, body, score_of(soup, ".post_score"), path, count[0])
 
 
@@ -271,6 +275,7 @@ def first_working(read):
                 if isinstance(error, NoCommentsError):
                     without_comments = without_comments or (host, error.thread)
     if without_comments:
+        print("no mirror returned the comments\n" + "\n".join(failures), file=sys.stderr)
         return without_comments
     raise click.ClickException("every mirror failed\n" + "\n".join(failures))
 
